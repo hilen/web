@@ -1,0 +1,7 @@
+[package]
+name = "endpoints"
+
+[dependencies]
+api = { path = "api" }
+web = { path = "../.." }
+db = { path = "../../../db" }

@@ -1,0 +1,7 @@
+[package]
+name = "web"
+version = "1.4.3"
+
+[dependencies]
+tls = { path = "../tls" }
+crypto = { path = "../crypto" }

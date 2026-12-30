@@ -1,0 +1,5 @@
+[package]
+name = "web_integration"
+
+[dependencies]
+testkit = { path = "../../../tooling/testkit" }
