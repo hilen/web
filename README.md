@@ -152,6 +152,8 @@ third argument to change the worker count. Set `tls: Some(config)` for TLS
 and `websocket: Some(route)` for a WebSocket route on the same listener.
 Use `web.serve_routes` when you supply the HTTP handler as a callback.
 
+The portable release uses `crypto` 1.1.5 and `tls` 1.2.5. Use the same versions when an application also imports them directly.
+
 ## Serve a page
 
 Return `web.html(status, body)` for
