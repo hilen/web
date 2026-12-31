@@ -3,4 +3,4 @@ name = "api"
 
 [dependencies]
 web = { path = "../../.." }
-db = { path = "../../../../db" }
+db = { path = "../../../target/release-db" }

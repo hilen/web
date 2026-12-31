@@ -1,0 +1,22 @@
+import std { net file thread }
+
+test download_binary {
+    listener = tcp_listen("127.0.0.1", 0)?
+    url = "http://127.0.0.1:{listener.port?}/bytes?q=1"
+    server = spawn serve_routes(listener.clone(), None, {
+            if a.headers["x-probe"] == "yes" {
+                return Response { status: 206 data: [U8(0) 255 12] }
+            }
+            Response { status: 400 }
+        }, 1, None, HttpLimits {})
+    bytes = download_bytes(url, ["X-Probe: yes"])
+    path = temp_path(false)?
+    job = FileDownload { url: url headers: ["X-Probe: yes"] path: path.clone() }
+    result = job.receive
+    listener.stop()
+    server.join?
+    result?
+    expect(bytes? == [U8(0) 255 12])
+    expect(read_bytes(path)? == [U8(0) 255 12])
+    remove_file(path)?
+}

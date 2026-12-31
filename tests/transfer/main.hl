@@ -1,3 +1,5 @@
+import std { file net thread }
+
 limits = web.HttpLimits { body: 110000000 timeout: 60.0 }
 
 digest(path: Text) -> Result<Text> {

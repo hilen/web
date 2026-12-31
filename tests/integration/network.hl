@@ -9,7 +9,7 @@ build_https(root: Text, compiler: Text, name: Text, source: Text, manifest: Text
     config = manifest.replace(`path = "../.."`, "path = \"{repository}\"")
     write_file(join_path(folder, "hilen.toml"), config)?
     result = capture_with(compiler, [
-            "build" "-I{repository}/../tls/native" name
+            "build" name
         ], root, fixture_cache(join_path(root, ".cache"))?)?
     if result.code != 0 {
         return Err(result.errors)
@@ -152,7 +152,7 @@ test typed_https {
 
 binary_session(root: Text, compiler: Text, source: Text, expected: Text) -> Result {
     test_certificate(root)?
-    build_https(root, compiler, "app", source, embed_text("../https/hilen.toml") + "\ntls = \{ path = '{current_folder?}/../tls' }\n")?
+    build_https(root, compiler, "app", "import std \{ file net thread }\n" + source, embed_text("../https/hilen.toml") + "\ntls = '1.2.5'\n")?
     result = capture_with("app/target/server", [], root, [:])?
     if result.code != 0 or result.output != expected {
         return Err("{result.output}{result.errors}")
@@ -165,9 +165,9 @@ stream_transfer(root: Text, compiler: Text) -> Result {
     folder = join_path(root, "transfer")
     make_folder(folder)?
     write_file(join_path(folder, "main.hl"), embed_text("../transfer/main.hl"))?
-    config = embed_text("../transfer/hilen.toml").replace(`path = "../.."`, "path = \"{repo}\"").replace("../../../crypto", "{repo}/../crypto")
+    config = embed_text("../transfer/hilen.toml").replace(`path = "../.."`, "path = \"{repo}\"")
     write_file(join_path(folder, "hilen.toml"), config)?
-    build = capture_with(compiler, ["build" "-O2" "-I{repo}/../tls/native" "-I{repo}/../crypto/native" "transfer"], root, [:])?
+    build = capture_with(compiler, ["build" "-O2" "transfer"], root, [:])?
     if build.code != 0 {
         return Err(build.errors)
     }

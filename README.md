@@ -165,3 +165,13 @@ Use `web.static("public", request.path)` to serve files from a dedicated
 public folder. A trailing slash selects `index.html`. Missing files, hidden
 path components and paths outside the folder return 404. The helper reads
 the whole file into memory. For large files use `HttpStream.send_file`.
+
+## Downloads
+
+Use `download_bytes` to read a response into memory. Use `FileDownload`
+to write the response to a file. Both accept a list of request headers.
+See the [binary download test](download_test.hl).
+
+Run `make test` with `tooling`, `crypto` and `db` beside this checkout.
+The endpoint tests use the database package prepared in `target/release-db`
+so its crypto version matches the web client.

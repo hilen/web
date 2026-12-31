@@ -1,3 +1,5 @@
+import std { file net thread }
+
 async test_server(listener: TcpListener) -> Result {
     for i = 0..3 {
         peer = listener.accept_for(4.0).await?

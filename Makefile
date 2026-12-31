@@ -2,7 +2,7 @@
 include ../tooling/packages.mk
 
 .PHONY: test
-test: tls crypto
+test: db
 	"$(PACKAGE_COMPILER)" test .
 	"$(PACKAGE_COMPILER)" test tests/integration
 	"$(PACKAGE_COMPILER)" test tests/websocket

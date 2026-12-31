@@ -66,3 +66,5 @@ accept_websocket
 JsonRpcSocket
 JsonRpcMessage
 EventStreamDecoder
+download_bytes
+FileDownload

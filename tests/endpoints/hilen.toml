@@ -4,4 +4,4 @@ name = "endpoints"
 [dependencies]
 api = { path = "api" }
 web = { path = "../.." }
-db = { path = "../../../db" }
+db = { path = "../../target/release-db" }
