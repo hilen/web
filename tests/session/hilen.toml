@@ -2,4 +2,4 @@
 name = "session_test"
 
 [dependencies]
-web = { path = "../.." }
+web = "1.4.8"

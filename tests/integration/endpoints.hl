@@ -21,15 +21,12 @@ test web_public_endpoints_over_loopback {
 }
 
 reject_endpoint(source: Text) -> Text {
-    repo = current_folder!
-    manifest = `[package]
-    name = "wrong_endpoint"
-
-    [dependencies]
-    web = { path = "REPO/../web" }
-    api = { path = "REPO/tests/endpoints/api" }
-    `.replace("REPO", repo)
-    result = project_runs(["hilen.toml": manifest "main.hl": source], [["c" "."]])![0]
+    manifest = embed_text("../endpoints/hilen.toml")
+    result = project_runs([
+        "hilen.toml": manifest
+        "api.hl": embed_text("../endpoints/api.hl")
+        "main.hl": source
+    ], [["c" "."]])![0]
     if result.code != 1 {
         print("{result.output}{result.errors}")
     }
@@ -39,7 +36,6 @@ reject_endpoint(source: Text) -> Text {
 
 reject_endpoint_handler(input: Text, output: Text) {
     source = #`import web { Failure Request Router }
-    import api
 
     identify(request: Request) -> Result<Text, Failure> = Ok("Sam")
     handle(caller: Text, input: INPUT) -> Result<OUTPUT, Failure> = Err(Failure.Inner("unused"))
@@ -64,7 +60,6 @@ test web_endpoint_rejects_wrong_output {
 
 test web_endpoint_rejects_wrong_handler_path {
     errors = reject_endpoint(`import web { Empty Failure Request Router }
-    import api
 
     OtherPath { id: I64 }
 
@@ -82,7 +77,6 @@ test web_endpoint_rejects_wrong_handler_path {
 
 test web_endpoint_rejects_wrong_client_path {
     errors = reject_endpoint(`import web { Empty }
-    import api
 
     OtherPath { id: I64 }
 
@@ -97,7 +91,6 @@ test web_endpoint_rejects_wrong_client_path {
 
 test web_endpoint_rejects_body_endpoint_with_on_empty {
     errors = reject_endpoint(`import web { Failure Request Router }
-    import api
 
     identify(request: Request) -> Result<Text, Failure> = Ok("Sam")
     handle(caller: Text) -> Result<Answer, Failure> = Ok(Answer { name: caller })
@@ -112,7 +105,6 @@ test web_endpoint_rejects_body_endpoint_with_on_empty {
 
 test web_endpoint_rejects_wrong_on_empty_path {
     errors = reject_endpoint(`import web { Failure Request Router }
-    import api
 
     OtherPath { id: I64 }
 
@@ -145,7 +137,6 @@ test web_endpoint_rejects_wrong_plain_params_handler {
 
 test web_public_endpoint_rejects_a_handler_with_a_caller {
     errors = reject_endpoint(`import web { Failure PublicRouter }
-    import api
 
     handle(caller: Text, path: ListPath) -> Result<Answer, Failure> = Ok(Answer { name: caller })
 
@@ -160,7 +151,6 @@ test web_public_endpoint_rejects_a_handler_with_a_caller {
 
 test web_endpoint_call_rejects_omitting_a_required_body {
     errors = reject_endpoint(`import web
-    import api
 
     main {
         client = web.http("127.0.0.1")

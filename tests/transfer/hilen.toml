@@ -2,5 +2,5 @@
 name = "transfer"
 
 [dependencies]
-web = { path = "../.." }
-crypto = "1.1.5"
+web = "1.4.8"
+crypto = "1.1.6"

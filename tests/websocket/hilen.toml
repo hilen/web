@@ -2,5 +2,5 @@
 name = "websocket_tests"
 
 [dependencies]
-tls = "1.2.5"
-web = { path = "../.." }
+tls = "1.2.6"
+web = "1.4.8"

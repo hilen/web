@@ -2,6 +2,5 @@
 name = "endpoints"
 
 [dependencies]
-api = { path = "api" }
-web = { path = "../.." }
-db = { path = "../../target/release-db" }
+web = "1.4.8"
+db = "1.2.2"

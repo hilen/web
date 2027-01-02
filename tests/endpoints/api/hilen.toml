@@ -1,6 +1,0 @@
-[package]
-name = "api"
-
-[dependencies]
-web = { path = "../../.." }
-db = { path = "../../../target/release-db" }
